@@ -348,3 +348,46 @@ body.vid-open{overflow:hidden}
 @media (max-width:900px){.flips{grid-template-columns:1fr 1fr}.collage{height:90vw}}
 .wsec.dark .lead{color:#c9ccd1}
 .wsec.dark a:not(.btn){color:#fff}
+
+/* hero con foto di sfondo e overlay viola (colore del sito attuale #42246D) */
+.wow{--viola:#42246D;--rosa:#F24080}
+.ihero{color:#fff;background:#2a1747;isolation:isolate}
+.ibg{position:absolute;inset:0;z-index:-1;display:grid;place-items:end start;padding:18px 24px;font-size:11px;font-weight:700;letter-spacing:.06em;color:rgba(255,255,255,.55);background:repeating-linear-gradient(45deg,#8a8a8a,#8a8a8a 14px,#9a9a9a 14px,#9a9a9a 28px);animation:kb 24s ease-in-out infinite alternate}
+.ibg::after{content:"";position:absolute;inset:0;background:rgba(66,36,109,.78);z-index:-1}
+.ibg span{position:relative;z-index:1}
+@keyframes kb{to{transform:scale(1.06)}}
+.ihero .kicker{color:#e6d9ff}
+.ihero h1{color:#fff}
+.ihero .lead{color:rgba(255,255,255,.88)}
+.ihero .btn.primary{background:#fff;color:var(--viola);border-color:#fff}
+.ihero .btn.secondary{background:transparent;color:#fff;border-color:#fff}
+.evoc{position:relative;max-width:440px;margin-left:auto}
+.evoc .ph{background:repeating-linear-gradient(45deg,#d9dad6,#d9dad6 12px,#e4e4e0 12px,#e4e4e0 24px);border-radius:28px;box-shadow:0 40px 80px rgba(0,0,0,.35);transform:rotate(2deg);transition:transform .8s var(--e)}
+.evoc:hover .ph{transform:rotate(0) translateY(-6px)}
+.evoc::before{content:"";position:absolute;inset:24px -24px -24px 24px;border:2px solid rgba(255,255,255,.35);border-radius:28px;z-index:-1}
+@media (max-width:900px){.evoc{margin:0 auto}}
+@media (max-width:600px){
+ .tiles,.incl,.wcards.c2,.wcards.c3,.wcards.c4,.wow .stats,.cways,.legend{grid-template-columns:1fr}
+ .route ol{grid-template-columns:1fr!important}
+ .seal{right:12px;bottom:-56px;width:112px;height:112px;font-size:10px}.seal b{font-size:17px}
+ .cert{margin-bottom:40px}
+ .wow .table{display:block;overflow-x:auto}
+ .tile{min-height:auto}
+ .phone{width:min(260px,72%)}
+ .whero{padding-top:40px}
+}
+.wow main{overflow-x:clip}
+.mtoggle{display:none}
+@media (max-width:900px){
+ .top .bar{flex-wrap:nowrap;gap:12px;min-height:64px}
+ .top .bar>.btn{display:none}
+ .mtoggle{display:block;margin-left:auto;font:inherit;font-weight:700;padding:10px 16px;border-radius:30px;border:1.5px solid var(--ink);background:#fff;cursor:pointer}
+ .top nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);padding:12px 20px 20px;box-shadow:0 20px 40px rgba(0,0,0,.08)}
+ .top nav.open{display:block;animation:fin .4s var(--e)}
+ .top nav>ul{flex-direction:column;align-items:stretch}
+ .top .dd ul{position:static;box-shadow:none;border:0;padding-left:12px}
+ .levels ol{grid-template-columns:repeat(3,1fr)!important;gap:16px}
+ .levels .stamp{width:88px;height:88px}
+ .panel:not(.open) .pbg span{display:none}
+ .panel:not(.open) .pbg{font-size:0}
+}

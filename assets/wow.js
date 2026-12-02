@@ -100,3 +100,8 @@
     if (n) n.addEventListener('click', function () { el.scrollBy({ left: 300, behavior: 'smooth' }); });
   });
 })();
+// menu su smartphone
+(function () {
+  var t = document.querySelector('.mtoggle'), n = document.getElementById('mnav');
+  if (t && n) t.addEventListener('click', function () { var o = n.classList.toggle('open'); t.setAttribute('aria-expanded', o); t.textContent = o ? 'Chiudi' : 'Menu'; });
+})();
