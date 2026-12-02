@@ -391,3 +391,26 @@ body.vid-open{overflow:hidden}
  .panel:not(.open) .pbg span{display:none}
  .panel:not(.open) .pbg{font-size:0}
 }
+
+/* tutti gli hero: stessa altezza e contenuto centrato in verticale */
+.wow .whero{height:760px;padding:0;display:flex;align-items:center}
+.wow .whero-in{width:100%;align-items:center}
+.wow .whero .hmedia{display:flex;align-items:center;justify-content:center;height:100%}
+.wow .phone{width:auto;height:620px;aspect-ratio:9/19}
+.wow .evoc .ph{max-height:600px;width:auto;aspect-ratio:4/5;margin-left:auto}
+.wow .evoc{width:480px}
+.ihero h1 em{color:#d9c8f5}
+.ihero .playbig .pl{color:#fff}
+.ihero .playbig{background:radial-gradient(circle at 35% 30%,#fff,#ece6f5)}
+.ihero .playbig .ring{border-color:rgba(255,255,255,.5)}
+.ihero .phone{box-shadow:0 40px 80px rgba(0,0,0,.4)}
+@media (max-width:900px){
+ .wow .whero{height:auto;padding:56px 0 64px;display:block}
+ .wow .phone{height:auto;width:min(260px,72%)}
+ .wow .evoc{width:auto;max-width:360px}
+}
+.wow .whero h1{font-size:clamp(34px,4vw,56px)}
+.wow .whero .lead{font-size:clamp(17px,1.3vw,19px)}
+.ihero .playbig.inphone{background:repeating-linear-gradient(45deg,#d9dad6,#d9dad6 12px,#e4e4e0 12px,#e4e4e0 24px)}
+.ihero .playbig.inphone .pl{color:var(--ink);background:#fff}
+.ihero .playbig.inphone .ring{border-color:rgba(0,0,0,.18)}
