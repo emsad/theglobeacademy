@@ -9,9 +9,10 @@
       var el = e.target; el.classList.add('in'); io.unobserve(el);
       if (el.matches('[data-count]')) count(el);
       if (el.matches('[data-chat]')) chat(el);
+      if (el.matches('.tile')) el.querySelectorAll('.dots i').forEach(function (d, i) { d.style.transitionDelay = (i * 18) + 'ms'; });
     });
   }, { threshold: .25 });
-  document.querySelectorAll('.rv,.route,[data-stamp],[data-count],[data-chat]').forEach(function (el) { io.observe(el); });
+  document.querySelectorAll('.rv,.route,[data-stamp],[data-count],[data-chat],.tile').forEach(function (el) { io.observe(el); });
 
   function count(el) {
     var to = parseFloat(el.dataset.count), from = parseFloat(el.dataset.from || 0), dec = +(el.dataset.dec || 0), suf = el.dataset.suffix || '', pre = el.dataset.prefix || '';
@@ -51,27 +52,6 @@
         t.querySelectorAll('[data-pan]').forEach(function (p) { p.classList.toggle('on', p.dataset.pan === b.dataset.tab); });
       });
     });
-  });
-
-  // planner: blocchi che si spostano tra i giorni (FLIP)
-  document.querySelectorAll('[data-planner]').forEach(function (pl) {
-    var slots = pl.querySelectorAll('.slots'), blocks = [].slice.call(pl.querySelectorAll('.pool .blk'));
-    function place(animate) {
-      var first = blocks.map(function (b) { return b.getBoundingClientRect(); });
-      var days = [0, 1, 2, 3, 4, 5].sort(function () { return Math.random() - .5; });
-      blocks.forEach(function (b, i) { slots[days[i % 6]].appendChild(b); });
-      if (!animate || reduce) return;
-      blocks.forEach(function (b, i) {
-        var l = b.getBoundingClientRect(), f = first[i];
-        if (!f.width) return;
-        b.animate([{ transform: 'translate(' + (f.left - l.left) + 'px,' + (f.top - l.top) + 'px)' }, { transform: 'none' }],
-          { duration: 700, easing: 'cubic-bezier(.22,1,.36,1)', delay: i * 40, fill: 'backwards' });
-      });
-    }
-    place(false);
-    pl.querySelector('[data-shuffle]').addEventListener('click', function () { place(true); });
-    var auto = setInterval(function () { if (document.hidden) return; var r = pl.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) place(true); }, 4200);
-    pl.addEventListener('pointerenter', function () { clearInterval(auto); });
   });
 
   // parallasse leggero sulla foto della storia
