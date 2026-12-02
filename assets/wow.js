@@ -88,3 +88,15 @@
   m.addEventListener('click', function (e) { if (e.target === m) closeV(); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape') closeV(); });
 })();
+// caroselli trascinabili + frecce
+(function () {
+  document.querySelectorAll('[data-drag]').forEach(function (el) {
+    var down = false, x0, s0;
+    el.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; x0 = e.clientX; s0 = el.scrollLeft; el.style.scrollSnapType = 'none'; });
+    addEventListener('pointerup', function () { if (!down) return; down = false; el.style.scrollSnapType = ''; });
+    el.addEventListener('pointermove', function (e) { if (down) el.scrollLeft = s0 - (e.clientX - x0); });
+    var wrap = el.parentNode, p = wrap.querySelector('[data-prev]'), n = wrap.querySelector('[data-next]');
+    if (p) p.addEventListener('click', function () { el.scrollBy({ left: -300, behavior: 'smooth' }); });
+    if (n) n.addEventListener('click', function () { el.scrollBy({ left: 300, behavior: 'smooth' }); });
+  });
+})();

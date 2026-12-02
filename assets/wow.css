@@ -306,3 +306,45 @@ body.vid-open{overflow:hidden}
  *,*::before,*::after{animation:none!important;transition:none!important}
  .rv,.chat .msg,.chat .typing,.stamp,.seal,.dots i{opacity:1!important;transform:none!important}
 }
+
+/* hero: collage di foto */
+.collage{position:relative;height:min(520px,60vw)}
+.collage .c1{position:absolute;width:62%;left:0;top:0;transform:rotate(-4deg);box-shadow:0 30px 60px rgba(0,0,0,.15)}
+.collage .c2{position:absolute;width:48%;right:0;bottom:0;transform:rotate(5deg);box-shadow:0 30px 60px rgba(0,0,0,.18);background:repeating-linear-gradient(45deg,#d9dad6,#d9dad6 12px,#e4e4e0 12px,#e4e4e0 24px)}
+.hmedia .hero-play{aspect-ratio:auto;padding:40px 0 60px}
+/* livelli */
+.levels .stamp small{font-size:9px}
+.levels .stamp b{font-size:32px}
+/* coin activities: carosello */
+.coins{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 18px;margin-top:36px;scrollbar-width:none;cursor:grab}
+.coins::-webkit-scrollbar{display:none}
+.coin{flex:0 0 280px;scroll-snap-align:start;background:#22252a;border:1px solid #30333a;border-radius:24px;padding:28px;min-height:230px;display:flex;flex-direction:column;transition:transform .5s var(--e),background .5s}
+.coin:hover{transform:translateY(-8px) rotate(-1deg);background:#fff;color:var(--ink)}
+.coin:hover p{color:var(--muted)}
+.cn{font-weight:700;color:#7d828b;margin-bottom:auto}
+.coin h3{font-size:24px;margin:30px 0 8px}.coin p{margin:0;color:#a7abb3}
+.coins-nav{display:flex;gap:10px;margin-top:8px}
+.coins-nav button{width:52px;height:52px;border-radius:50%;border:1px solid #4a4e56;background:none;color:#fff;font-size:20px;cursor:pointer}
+.coins-nav button:hover{background:#fff;color:var(--ink)}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.pills a{padding:10px 18px;border-radius:30px;border:1px solid #4a4e56;text-decoration:none;font-weight:600}
+.pills a:hover{background:#fff;color:var(--ink)}
+/* manifesto */
+.manifesto blockquote{font-size:clamp(28px,3.6vw,50px);line-height:1.15;letter-spacing:-.02em;font-weight:700;margin:0 0 16px;max-width:1000px;border:0;padding:0}
+/* insegnanti: card che si girano */
+.flips{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:36px 0 18px}
+.flip{perspective:1000px;outline:none}
+.fin{position:relative;transition:transform .8s var(--e);transform-style:preserve-3d}
+.flip:hover .fin,.flip:focus .fin{transform:rotateY(180deg)}
+.ff,.fb{backface-visibility:hidden;border-radius:24px}
+.ff b,.fb b{display:block;margin-top:12px;font-size:18px}
+.fb{position:absolute;inset:0;transform:rotateY(180deg);background:var(--ink);color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:center}
+.fb p{font-size:22px;line-height:1.3;font-weight:600}
+/* aule */
+.rooms{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;margin-top:36px;cursor:grab;scrollbar-width:thin}
+.room{flex:0 0 300px;scroll-snap-align:start}
+.room b{display:block;margin-top:12px;font-size:18px}
+.room .ph{transition:transform .6s var(--e)}.room:hover .ph{transform:scale(1.03)}
+@media (max-width:900px){.flips{grid-template-columns:1fr 1fr}.collage{height:90vw}}
+.wsec.dark .lead{color:#c9ccd1}
+.wsec.dark a:not(.btn){color:#fff}
