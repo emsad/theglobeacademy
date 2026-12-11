@@ -318,7 +318,7 @@ body.vid-open{overflow:hidden}
 /* coin activities: carosello */
 .coins{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 18px;margin-top:36px;scrollbar-width:none;cursor:grab}
 .coins::-webkit-scrollbar{display:none}
-.coin{flex:0 0 280px;scroll-snap-align:start;background:#22252a;border:1px solid #30333a;border-radius:24px;padding:28px;min-height:230px;display:flex;flex-direction:column;transition:transform .5s var(--e),background .5s}
+.coin{flex:0 0 calc((100% - 54px)/4);scroll-snap-align:start;background:#22252a;border:1px solid #30333a;border-radius:24px;padding:28px;min-height:230px;display:flex;flex-direction:column;transition:transform .5s var(--e),background .5s}
 .coin:hover{transform:translateY(-8px) rotate(-1deg);background:#fff;color:var(--ink)}
 .coin:hover p{color:var(--muted)}
 .cn{font-weight:700;color:#7d828b;margin-bottom:auto}
@@ -326,6 +326,9 @@ body.vid-open{overflow:hidden}
 .coins-nav{display:flex;gap:10px;margin-top:8px}
 .coins-nav button{width:52px;height:52px;border-radius:50%;border:1px solid #4a4e56;background:none;color:#fff;font-size:20px;cursor:pointer}
 .coins-nav button:hover{background:#fff;color:var(--ink)}
+@media (max-width:1100px){.coin{flex-basis:calc((100% - 36px)/3)}}
+@media (max-width:760px){.coin{flex-basis:calc((100% - 18px)/2)}}
+@media (max-width:520px){.coin{flex-basis:80%}}
 .pills{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
 .pills a{padding:10px 18px;border-radius:30px;border:1px solid #4a4e56;text-decoration:none;font-weight:600}
 .pills a:hover{background:#fff;color:var(--ink)}
