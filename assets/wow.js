@@ -113,5 +113,13 @@
     d.addEventListener('toggle', function () { if (d.open) dds.forEach(function (x) { if (x !== d) x.open = false; }); });
   });
   document.addEventListener('click', function (e) { dds.forEach(function (d) { if (d.open && !d.contains(e.target)) d.open = false; }); });
+  // su desktop (mouse) si aprono al passaggio del mouse
+  var hov = matchMedia('(hover: hover) and (min-width: 901px)');
+  dds.forEach(function (d) {
+    var li = d.parentNode, t;
+    li.addEventListener('mouseenter', function () { if (!hov.matches) return; clearTimeout(t); d.open = true; });
+    li.addEventListener('mouseleave', function () { if (!hov.matches) return; t = setTimeout(function () { d.open = false; }, 200); });
+    d.querySelector('summary').addEventListener('click', function (e) { if (hov.matches) { e.preventDefault(); d.open = true; } });
+  });
   addEventListener('keydown', function (e) { if (e.key === 'Escape') dds.forEach(function (d) { d.open = false; }); });
 })();
